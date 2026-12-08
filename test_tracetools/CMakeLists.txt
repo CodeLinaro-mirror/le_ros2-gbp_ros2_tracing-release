@@ -37,11 +37,12 @@ if(BUILD_TESTING)
   find_package(rclcpp REQUIRED)
   find_package(rclcpp_lifecycle REQUIRED)
   find_package(rcpputils REQUIRED)
+  find_package(rmw REQUIRED)
   find_package(std_msgs REQUIRED)
   find_package(std_srvs REQUIRED)
 
   # The utility lib is needed even if TRACETOOLS_DISABLED; it's just empty
-  add_library(${PROJECT_NAME}_mark_process src/mark_process.cpp)
+  add_library(${PROJECT_NAME}_mark_process STATIC src/mark_process.cpp)
   if(NOT TRACETOOLS_DISABLED)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(LTTNG REQUIRED lttng-ust)
@@ -73,7 +74,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_publisher PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_msgs_TARGETS}
+    std_msgs::std_msgs
   )
 
   add_executable(test_intra
@@ -82,7 +83,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_intra PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_msgs_TARGETS}
+    std_msgs::std_msgs
   )
 
   add_executable(test_lifecycle_node
@@ -99,8 +100,28 @@ if(BUILD_TESTING)
   )
   target_link_libraries(test_lifecycle_client PRIVATE
     ${PROJECT_NAME}_mark_process
-    ${lifecycle_msgs_TARGETS}
+    lifecycle_msgs::lifecycle_msgs
     rclcpp::rclcpp
+  )
+
+  add_executable(test_message_link_partial_sync
+    src/test_message_link_partial_sync.cpp
+  )
+  target_link_libraries(test_message_link_partial_sync PRIVATE
+    ${PROJECT_NAME}_mark_process
+    rclcpp::rclcpp
+    tracetools::tracetools
+    std_msgs::std_msgs
+  )
+
+  add_executable(test_message_link_periodic_async
+    src/test_message_link_periodic_async.cpp
+  )
+  target_link_libraries(test_message_link_periodic_async PRIVATE
+    ${PROJECT_NAME}_mark_process
+    rclcpp::rclcpp
+    tracetools::tracetools
+    std_msgs::std_msgs
   )
 
   add_executable(test_ping
@@ -109,7 +130,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_ping PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_msgs_TARGETS}
+    std_msgs::std_msgs
   )
 
   add_executable(test_pong
@@ -118,7 +139,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_pong PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_msgs_TARGETS}
+    std_msgs::std_msgs
   )
 
   add_executable(test_generic_ping
@@ -127,7 +148,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_generic_ping PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_msgs_TARGETS}
+    std_msgs::std_msgs
   )
 
   add_executable(test_generic_pong
@@ -136,7 +157,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_generic_pong PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_msgs_TARGETS}
+    std_msgs::std_msgs
   )
 
   add_executable(test_timer
@@ -153,7 +174,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_service_ping PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_srvs_TARGETS}
+    std_srvs::std_srvs
   )
 
   add_executable(test_service_pong
@@ -162,13 +183,16 @@ if(BUILD_TESTING)
   target_link_libraries(test_service_pong PRIVATE
     ${PROJECT_NAME}_mark_process
     rclcpp::rclcpp
-    ${std_srvs_TARGETS}
+    rmw::rmw
+    std_srvs::std_srvs
   )
 
   install(TARGETS
     test_intra
     test_lifecycle_node
     test_lifecycle_client
+    test_message_link_partial_sync
+    test_message_link_periodic_async
     test_ping
     test_pong
     test_generic_ping
@@ -207,6 +231,8 @@ if(BUILD_TESTING)
       test/test_intra.py
       test/test_intra_pub_sub.py
       test/test_lifecycle_node.py
+      test/test_message_link_partial_sync.py
+      test/test_message_link_periodic_async.py
       test/test_node.py
       test/test_timer.py
     )

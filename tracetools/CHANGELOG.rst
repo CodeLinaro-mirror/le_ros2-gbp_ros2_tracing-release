@@ -2,12 +2,42 @@
 Changelog for package tracetools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+* Include granular ``rclcpp`` headers and clean up includes (`#263 <https://github.com/ros2/ros2_tracing/issues/263>`_) (`#280 <https://github.com/ros2/ros2_tracing/issues/280>`_)
+* Bump LTTng version to v2.14 in documentation links and fix typo (`#271 <https://github.com/ros2/ros2_tracing/issues/271>`_) (`#272 <https://github.com/ros2/ros2_tracing/issues/272>`_)
+* Contributors: Alejandro Hernandez Cordero, Christophe Bedard
+
+8.10.2 (2026-04-30)
+-------------------
+
+8.10.1 (2026-03-24)
+-------------------
+
+8.10.0 (2026-03-04)
+-------------------
+* Support tracepoints for complex message flow annotation used by ROS 2 plugin of Eclipse Trace Compass (`#233 <https://github.com/ros2/ros2_tracing/issues/233>`_)
+* Removed warning (`#225 <https://github.com/ros2/ros2_tracing/issues/225>`_)
+* Contributors: Alejandro Hernández Cordero, Raphael van Kempen
+
+8.9.0 (2025-10-08)
 ------------------
-* Fix Clang warnings by using proper function prototypes in macros (`#179 <https://github.com/ros2/ros2_tracing/issues/179>`_) (`#180 <https://github.com/ros2/ros2_tracing/issues/180>`_)
-* Update CMakeLists.txt (`#176 <https://github.com/ros2/ros2_tracing/issues/176>`_) (`#177 <https://github.com/ros2/ros2_tracing/issues/177>`_)
-* Removed clang warning (`#168 <https://github.com/ros2/ros2_tracing/issues/168>`_) (`#171 <https://github.com/ros2/ros2_tracing/issues/171>`_)
-* Contributors: mergify[bot]
+* Add runtime tracing opt-out mechanism (`#185 <https://github.com/ros2/ros2_tracing/issues/185>`_)
+* Contributors: Michel Hidalgo
+
+8.8.1 (2025-07-29)
+------------------
+
+8.8.0 (2025-07-01)
+------------------
+* Fix Clang warnings by using proper function prototypes in macros (`#179 <https://github.com/ros2/ros2_tracing/issues/179>`_)
+* Update CMakeLists.txt (`#176 <https://github.com/ros2/ros2_tracing/issues/176>`_)
+* Removed clang warning (`#168 <https://github.com/ros2/ros2_tracing/issues/168>`_)
+* Contributors: Alejandro Hernández Cordero, Shravan Deva, mosfet80
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------

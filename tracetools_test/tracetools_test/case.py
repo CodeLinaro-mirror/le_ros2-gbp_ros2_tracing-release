@@ -19,6 +19,7 @@ import os
 import tempfile
 import time
 from typing import Any
+from typing import Dict
 from typing import List
 from typing import Optional
 from typing import Type
@@ -63,14 +64,16 @@ class TraceTestCase(unittest.TestCase):
     def __init__(
         self,
         *args,
-        session_name_prefix: str,
-        events_ros: List[str],
-        package: str,
-        nodes: List[str],
+        session_name_prefix: str = '',
+        events_ros: Optional[List[str]] = None,
+        package: str = '',
+        nodes: Optional[List[str]] = None,
         base_path: Optional[str] = None,
         events_kernel: List[str] = [],
         additional_actions: Optional[List[Action]] = None,
         namespace: Optional[str] = None,
+        node_arguments: Optional[Dict[str, List[str]]] = None,
+        shutdown_on_exit: Optional[List[str]] = None,
     ) -> None:
         """Create a TraceTestCase."""
         super().__init__(methodName=args[0])
@@ -79,12 +82,14 @@ class TraceTestCase(unittest.TestCase):
         rmw_implementation = os.environ.get('RMW_IMPLEMENTATION', None)
         self._session_name_prefix = \
             session_name_prefix + ('__' + rmw_implementation if rmw_implementation else '')
-        self._events_ros = events_ros + [TRACE_TEST_ID_TP_NAME]
+        self._events_ros = (events_ros or []) + [TRACE_TEST_ID_TP_NAME]
         self._events_kernel = events_kernel
         self._package = package
-        self._nodes = nodes
+        self._nodes = nodes or []
         self._additional_actions = additional_actions or []
         self._namespace = namespace
+        self._node_arguments = node_arguments
+        self._shutdown_on_exit = shutdown_on_exit
 
     def setUp(self) -> None:
         # Get timestamp before trace (ns)
@@ -102,6 +107,8 @@ class TraceTestCase(unittest.TestCase):
             self._nodes,
             self._namespace,
             self._additional_actions,
+            self._node_arguments,
+            self._shutdown_on_exit,
         )
 
         print(f'TRACE DIRECTORY: {self._full_path}')

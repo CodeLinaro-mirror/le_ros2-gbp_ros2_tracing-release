@@ -2,11 +2,48 @@
 Changelog for package tracetools_trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+* Add missing ``exec_depend`` on ``python3-packaging`` (`#285 <https://github.com/ros2/ros2_tracing/issues/285>`_) (`#286 <https://github.com/ros2/ros2_tracing/issues/286>`_)
+* Bump LTTng version to v2.14 in documentation links (`#271 <https://github.com/ros2/ros2_tracing/issues/271>`_) (`#272 <https://github.com/ros2/ros2_tracing/issues/272>`_)
+* Contributors: Christophe Bedard
+
+8.10.2 (2026-04-30)
+-------------------
+
+8.10.1 (2026-03-24)
+-------------------
+
+8.10.0 (2026-03-04)
+-------------------
+* Support tracepoints for complex message flow annotation used by ROS 2 plugin of Eclipse Trace Compass (`#233 <https://github.com/ros2/ros2_tracing/issues/233>`_)
+* Ignore A0005 (`#237 <https://github.com/ros2/ros2_tracing/issues/237>`_)
+* Add exec_depend on procps to tracetools_trace for ps command (`#227 <https://github.com/ros2/ros2_tracing/issues/227>`_)
+* Handle SIGTERM and gracefully stop tracing in interactive tracing mode (`#219 <https://github.com/ros2/ros2_tracing/issues/219>`_)
+* Contributors: Christophe Bedard, Michael Carlstrom, Raphael van Kempen
+
+8.9.0 (2025-10-08)
 ------------------
-* Add exec_depend on procps to tracetools_trace for ps command (`#227 <https://github.com/ros2/ros2_tracing/issues/227>`_) (`#228 <https://github.com/ros2/ros2_tracing/issues/228>`_)
-* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_) (`#202 <https://github.com/ros2/ros2_tracing/issues/202>`_)
-* Contributors: mergify[bot]
+* Use overwrite mode for snapshot sessions (`#210 <https://github.com/ros2/ros2_tracing/issues/210>`_)
+* Allow creating snapshot sessions (`#195 <https://github.com/ros2/ros2_tracing/issues/195>`_)
+* Add support for starting tracing at runtime (`#191 <https://github.com/ros2/ros2_tracing/issues/191>`_)
+* Contributors: Shravan Deva
+
+8.8.1 (2025-07-29)
+------------------
+* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_)
+* Contributors: mosfet80
+
+8.8.0 (2025-07-01)
+------------------
+* Address typing issues reported by mypy in tracetools_launch (`#184 <https://github.com/ros2/ros2_tracing/issues/184>`_)
+* Warn if kernel might be paranoid about 'perf:thread:' context fields (`#173 <https://github.com/ros2/ros2_tracing/issues/173>`_)
+* Fix pluralization in ros2 trace output (`#169 <https://github.com/ros2/ros2_tracing/issues/169>`_)
+* Contributors: Christophe Bedard, Shravan Deva
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------

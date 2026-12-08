@@ -2,10 +2,39 @@
 Changelog for package ros2trace
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+8.10.2 (2026-04-30)
+-------------------
+
+8.10.1 (2026-03-24)
+-------------------
+
+8.10.0 (2026-03-04)
+-------------------
+* Ignore A0005 (`#237 <https://github.com/ros2/ros2_tracing/issues/237>`_)
+* Contributors: Michael Carlstrom
+
+8.9.0 (2025-10-08)
 ------------------
-* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_) (`#202 <https://github.com/ros2/ros2_tracing/issues/202>`_)
-* Contributors: mergify[bot]
+* Update trace command's doc-string (`#213 <https://github.com/ros2/ros2_tracing/issues/213>`_)
+* Allow creating snapshot sessions (`#195 <https://github.com/ros2/ros2_tracing/issues/195>`_)
+* Add support for starting tracing at runtime (`#191 <https://github.com/ros2/ros2_tracing/issues/191>`_)
+* Contributors: Shravan Deva
+
+8.8.1 (2025-07-29)
+------------------
+* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_)
+* Contributors: mosfet80
+
+8.8.0 (2025-07-01)
+------------------
+* Address typing issues reported by mypy in tracetools_launch (`#184 <https://github.com/ros2/ros2_tracing/issues/184>`_)
+* Contributors: Christophe Bedard
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------

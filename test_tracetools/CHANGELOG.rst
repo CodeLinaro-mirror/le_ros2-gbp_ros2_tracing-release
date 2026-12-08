@@ -2,10 +2,45 @@
 Changelog for package test_tracetools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+* Fix race between ``test_ping`` and ``test_pong`` (`#278 <https://github.com/ros2/ros2_tracing/issues/278>`_) (`#279 <https://github.com/ros2/ros2_tracing/issues/279>`_)
+* Include granular ``rclcpp`` headers and clean up includes (`#263 <https://github.com/ros2/ros2_tracing/issues/263>`_) (`#280 <https://github.com/ros2/ros2_tracing/issues/280>`_)
+* Fix flaky message link tests (`#268 <https://github.com/ros2/ros2_tracing/issues/268>`_) (`#270 <https://github.com/ros2/ros2_tracing/issues/270>`_)
+* Contributors: Alejandro Hernandez Cordero, Chris Lalancette, Christophe Bedard
+
+8.10.2 (2026-04-30)
+-------------------
+* fix: Fixed compiation on MSVC 2022 (`#243 <https://github.com/ros2/ros2_tracing/issues/243>`_)
+* Contributors: Janosch Machowinski
+
+8.10.1 (2026-03-24)
+-------------------
+* Use new ROSIDL aggregate CMake target (`#238 <https://github.com/ros2/ros2_tracing/issues/238>`_)
+* Contributors: Emerson Knapp
+
+8.10.0 (2026-03-04)
+-------------------
+* Support tracepoints for complex message flow annotation used by ROS 2 plugin of Eclipse Trace Compass (`#233 <https://github.com/ros2/ros2_tracing/issues/233>`_)
+* Update subscription callback signatures (`#217 <https://github.com/ros2/ros2_tracing/issues/217>`_)
+* Contributors: Raphael van Kempen, mini-1235
+
+8.9.0 (2025-10-08)
 ------------------
-* Update CMakeLists.txt (`#176 <https://github.com/ros2/ros2_tracing/issues/176>`_) (`#177 <https://github.com/ros2/ros2_tracing/issues/177>`_)
-* Contributors: mergify[bot]
+* Add runtime tracing opt-out mechanism (`#185 <https://github.com/ros2/ros2_tracing/issues/185>`_)
+* Contributors: Michel Hidalgo
+
+8.8.1 (2025-07-29)
+------------------
+
+8.8.0 (2025-07-01)
+------------------
+* Update CMakeLists.txt (`#176 <https://github.com/ros2/ros2_tracing/issues/176>`_)
+* Contributors: mosfet80
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------

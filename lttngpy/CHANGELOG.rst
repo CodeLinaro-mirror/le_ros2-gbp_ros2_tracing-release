@@ -2,12 +2,39 @@
 Changelog for package lttngpy
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+* Include granular ``rclcpp`` headers and clean up includes (`#263 <https://github.com/ros2/ros2_tracing/issues/263>`_) (`#280 <https://github.com/ros2/ros2_tracing/issues/280>`_)
+* Contributors: Alejandro Hernandez Cordero
+
+8.10.2 (2026-04-30)
+-------------------
+
+8.10.1 (2026-03-24)
+-------------------
+
+8.10.0 (2026-03-04)
+-------------------
+* Use <lttng/lttng.h> in lttngpy and clean up includes (`#222 <https://github.com/ros2/ros2_tracing/issues/222>`_)
+* Contributors: RHolland
+
+8.9.0 (2025-10-08)
 ------------------
-* [kilted] Use CMake instead of pybind11 to enable LTO for lttngpy (`#275 <https://github.com/ros2/ros2_tracing/issues/275>`_)
-* Use <lttng/lttng.h> in lttngpy and clean up includes (backport `#222 <https://github.com/ros2/ros2_tracing/issues/222>`_) (`#231 <https://github.com/ros2/ros2_tracing/issues/231>`_)
-* [Fix] compile fail (`#194 <https://github.com/ros2/ros2_tracing/issues/194>`_) (`#214 <https://github.com/ros2/ros2_tracing/issues/214>`_)
-* Contributors: Christophe Bedard, mergify[bot]
+* Allow creating snapshot sessions (`#195 <https://github.com/ros2/ros2_tracing/issues/195>`_)
+* [Fix] compile fail (`#194 <https://github.com/ros2/ros2_tracing/issues/194>`_)
+* Use pybind11 from deb or pixi (`#197 <https://github.com/ros2/ros2_tracing/issues/197>`_)
+* Add support for starting tracing at runtime (`#191 <https://github.com/ros2/ros2_tracing/issues/191>`_)
+* Contributors: Alejandro Hernández Cordero, Shravan Deva, mosfet80
+
+8.8.1 (2025-07-29)
+------------------
+
+8.8.0 (2025-07-01)
+------------------
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------

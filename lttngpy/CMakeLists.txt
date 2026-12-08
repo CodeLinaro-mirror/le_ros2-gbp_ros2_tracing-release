@@ -45,13 +45,6 @@ set(Python3_FIND_UNVERSIONED_NAMES FIRST)
 # Find python before pybind11
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
 
-# Handle LTO using CMake instead of pybind11 (#264)
-if(NOT DEFINED CMAKE_INTERPROCEDURAL_OPTIMIZATION)
-  set(CMAKE_INTERPROCEDURAL_OPTIMIZATION OFF)
-  set(_lttngpy_enable_ipo TRUE)
-endif()
-
-find_package(pybind11_vendor REQUIRED)
 find_package(pybind11 REQUIRED)
 
 if(NOT LTTNGPY_DISABLED)
@@ -93,21 +86,11 @@ if(NOT LTTNGPY_DISABLED)
     src/lttngpy/event.cpp
     src/lttngpy/lttng.cpp
     src/lttngpy/session.cpp
+    src/lttngpy/snapshot.cpp
   )
 endif()
 
 pybind11_add_module(_lttngpy_pybind11 ${SOURCES})
-
-if(_lttngpy_enable_ipo)
-  include(CheckIPOSupported)
-  check_ipo_supported(RESULT _lttngpy_ipo_supported LANGUAGES CXX)
-  if(_lttngpy_ipo_supported)
-    set_target_properties(_lttngpy_pybind11 PROPERTIES
-      INTERPROCEDURAL_OPTIMIZATION_RELEASE ON
-      INTERPROCEDURAL_OPTIMIZATION_MINSIZEREL ON
-    )
-  endif()
-endif()
 
 if(CMAKE_C_COMPILER_ID MATCHES "Clang" AND NOT APPLE AND NOT BSD)
   target_link_libraries(_lttngpy_pybind11 PRIVATE atomic)

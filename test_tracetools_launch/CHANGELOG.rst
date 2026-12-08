@@ -2,10 +2,40 @@
 Changelog for package test_tracetools_launch
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+* Use ``rmw`` isolation in ``test_tracetools_launch`` tests (`#253 <https://github.com/ros2/ros2_tracing/issues/253>`_) (`#254 <https://github.com/ros2/ros2_tracing/issues/254>`_)
+* Contributors: Christophe Bedard
+
+8.10.2 (2026-04-30)
+-------------------
+
+8.10.1 (2026-03-24)
+-------------------
+
+8.10.0 (2026-03-04)
+-------------------
+
+8.9.0 (2025-10-08)
 ------------------
-* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_) (`#202 <https://github.com/ros2/ros2_tracing/issues/202>`_)
-* Contributors: mergify[bot]
+* Allow creating snapshot sessions (`#195 <https://github.com/ros2/ros2_tracing/issues/195>`_)
+* Contributors: Shravan Deva
+
+8.8.1 (2025-07-29)
+------------------
+* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_)
+* Contributors: mosfet80
+
+8.8.0 (2025-07-01)
+------------------
+* Make trace action parameters substitutable for xml and yaml launch files (`#188 <https://github.com/ros2/ros2_tracing/issues/188>`_)
+* Make trace action parameters substitutable (`#187 <https://github.com/ros2/ros2_tracing/issues/187>`_)
+* Address typing issues reported by mypy in tracetools_launch (`#184 <https://github.com/ros2/ros2_tracing/issues/184>`_)
+* Contributors: Christophe Bedard, Shravan Deva
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------

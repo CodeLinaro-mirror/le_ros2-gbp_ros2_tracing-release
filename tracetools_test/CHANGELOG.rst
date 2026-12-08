@@ -2,10 +2,40 @@
 Changelog for package tracetools_test
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-8.6.1 (2026-11-12)
+8.10.3 (2026-12-07)
+-------------------
+
+* Add ``node_arguments`` and ``shutdown_on_exit`` parameters to fix flaky message link tests (`#268 <https://github.com/ros2/ros2_tracing/issues/268>`_) (`#270 <https://github.com/ros2/ros2_tracing/issues/270>`_)
+* Contributors: Christophe Bedard
+
+8.10.2 (2026-04-30)
+-------------------
+
+8.10.1 (2026-03-24)
+-------------------
+
+8.10.0 (2026-03-04)
+-------------------
+* Set default values on TraceTestCase to avoid errors on >=8.2.0 pytest (`#236 <https://github.com/ros2/ros2_tracing/issues/236>`_)
+* Contributors: Clara Berendsen
+
+8.9.0 (2025-10-08)
 ------------------
-* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_) (`#202 <https://github.com/ros2/ros2_tracing/issues/202>`_)
-* Contributors: mergify[bot]
+* Only check test process events in test_runtime_disable (`#193 <https://github.com/ros2/ros2_tracing/issues/193>`_)
+* Contributors: Christophe Bedard
+
+8.8.1 (2025-07-29)
+------------------
+* fix setuptools deprecation (`#189 <https://github.com/ros2/ros2_tracing/issues/189>`_)
+* Contributors: mosfet80
+
+8.8.0 (2025-07-01)
+------------------
+* Address typing issues reported by mypy in tracetools_launch (`#184 <https://github.com/ros2/ros2_tracing/issues/184>`_)
+* Contributors: Christophe Bedard
+
+8.7.0 (2025-04-24)
+------------------
 
 8.6.0 (2025-04-17)
 ------------------
